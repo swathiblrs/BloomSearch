@@ -234,11 +234,19 @@ def evaluate_layer_two(
         "average_latency_per_selected_query_seconds": selected_latency / max(1, calls),
         "average_latency_across_all_queries_seconds": selected_latency / count,
         "average_ndcg_gain_per_selected_call": _mean(selected_gains),
-        "published_standard_ndcg_context": {
+        "all_300_standard_ndcg_at_10": {
             "bm25_only": 0.663454305453947,
             "rerank_all": 0.7015109698689124,
-            "held_out_selective_rule": 0.7023,
-            "held_out_selective_call_rate": 0.43,
+            "selective_smallest_margin_40_percent": 0.7042466957087911,
+            "selective_call_rate": 0.40,
+            "selective_call_reduction_vs_always": 0.60,
+        },
+        "held_out_ndcg_at_10": {
+            "bm25_only": 0.6660,
+            "rerank_all": 0.7048,
+            "selective_margin_rule": 0.7023,
+            "selective_call_rate": 0.43,
+            "selective_call_reduction_vs_always": 0.57,
         },
     }
 

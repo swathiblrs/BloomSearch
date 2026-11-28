@@ -350,7 +350,7 @@ def build_final_result(
 ) -> dict[str, object]:
     layer_one = nonhuman["layer_one"]
     layer_two = nonhuman["layer_two"]
-    standard = layer_two["standard_ndcg_context_from_published_analysis"]
+    held_out = layer_two["held_out_ndcg_at_10"]
     rerank_usage = layer_two["hosted_usage_replay"]
     scifact_recall = float(reranking_analysis["bm25_all"]["recall"])
     return {
@@ -386,11 +386,19 @@ def build_final_result(
                     "selective_reranking": scifact_recall,
                     "note": "All methods reorder the same top-10 pool, so recall is identical.",
                 },
-                "standard_ndcg_at_10": {
-                    "bm25_only": standard["bm25_only"],
-                    "rerank_all": standard["rerank_all"],
-                    "selective_reranking_held_out": standard[
-                        "held_out_selective_margin_rule"
+                "held_out_ndcg_at_10": {
+                    "protocol": held_out["protocol"],
+                    "bm25_only": held_out["bm25_only"],
+                    "rerank_all": held_out["rerank_all"],
+                    "selective_reranking": held_out["selective_margin_rule"],
+                    "selective_call_reduction_vs_always": held_out[
+                        "selective_call_reduction_vs_always"
+                    ],
+                    "selective_minus_rerank_all": held_out[
+                        "selective_minus_rerank_all"
+                    ],
+                    "middle_95_percent_range": held_out[
+                        "middle_95_percent_range"
                     ],
                 },
             },

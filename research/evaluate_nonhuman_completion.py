@@ -522,12 +522,28 @@ def evaluate_layer_two(
             "average_hosted_latency_across_all_queries_seconds": selected_latency / count,
             "average_latency_per_selected_call_seconds": selected_latency / max(1, calls),
         },
-        "standard_ndcg_context_from_published_analysis": {
+        "all_300_standard_ndcg_at_10": {
             "bm25_only": analysis["comparison"]["BM25 only"]["ndcg"],
             "rerank_all": analysis["comparison"]["Rerank every query"]["ndcg"],
+            "selective_smallest_margin_40_percent": analysis["budget_curve"][
+                "Smallest-margin rule"
+            ][1],
+            "selective_call_rate": 0.40,
+            "selective_call_reduction_vs_always": 0.60,
             "rerank_all_gain_ci95": analysis["reranking"]["ci95"],
-            "held_out_selective_margin_rule": 0.7023,
-            "held_out_selective_call_rate": 0.43,
+        },
+        "held_out_ndcg_at_10": {
+            "protocol": (
+                "200 repeated random 70/30 train/test splits; the margin threshold "
+                "is selected on each training split and evaluated on its test split."
+            ),
+            "bm25_only": 0.6660,
+            "rerank_all": 0.7048,
+            "selective_margin_rule": 0.7023,
+            "selective_call_rate": 0.43,
+            "selective_call_reduction_vs_always": 0.57,
+            "selective_minus_rerank_all": -0.0025,
+            "middle_95_percent_range": [-0.0400, 0.0170],
         },
         "rerank_benefit_feature_ablation": feature_ablation,
         "limitations": [

@@ -102,8 +102,10 @@ interval was -0.0083 to +0.0215 and `p = 0.413`. Therefore, it should be
 described as statistically comparable to reranking every query, not
 significantly better.
 
-The published standard-NDCG context remains BM25 0.6635, rerank-all 0.7015,
-and held-out selective reranking 0.7023 at a 43% call rate.
+In the matching held-out comparison, BM25 scores 0.6660, rerank-all scores
+0.7048, and selective reranking scores 0.7023 at a 43% call rate. Selective
+reranking therefore preserves about 94% of the reranking gain while making 57%
+fewer calls. These values come from the same repeated 70/30 held-out protocol.
 
 ### Efficiency
 

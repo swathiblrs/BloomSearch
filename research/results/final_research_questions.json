@@ -272,10 +272,17 @@
         "selective_reranking": 0.7805,
         "note": "All methods reorder the same top-10 pool, so recall is identical."
       },
-      "standard_ndcg_at_10": {
-        "bm25_only": 0.663454305453947,
-        "rerank_all": 0.7015109698689124,
-        "selective_reranking_held_out": 0.7023
+      "held_out_ndcg_at_10": {
+        "protocol": "200 repeated random 70/30 train/test splits; the margin threshold is selected on each training split and evaluated on its test split.",
+        "bm25_only": 0.666,
+        "rerank_all": 0.7048,
+        "selective_reranking": 0.7023,
+        "selective_call_reduction_vs_always": 0.57,
+        "selective_minus_rerank_all": -0.0025,
+        "middle_95_percent_range": [
+          -0.04,
+          0.017
+        ]
       }
     },
     "cross_dataset_limitation": "No single public artifact supplies conversational rewrites, clarification responses, and stored hosted reranking for the same queries."

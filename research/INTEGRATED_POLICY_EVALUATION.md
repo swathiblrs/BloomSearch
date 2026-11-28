@@ -53,10 +53,10 @@ query scored 0.7127, and the integrated selective rule scored **0.7189**. The
 selective value is higher because the rule avoids some queries on which the
 stored reranker harmed the ordering.
 
-The published standard-NDCG context remains: BM25 0.6635, rerank-all 0.7015,
-and the earlier held-out selective result 0.7023 at a 43% call rate. These
-standard-NDCG figures should be used in the paper when comparing with other
-systems.
+In the matching held-out comparison, BM25 scores 0.6660, rerank-all scores
+0.7048, and selective reranking scores 0.7023 at a 43% call rate. These
+standard-NDCG figures come from the same repeated 70/30 held-out protocol and
+should be used together in the paper.
 
 ## Conclusion
 

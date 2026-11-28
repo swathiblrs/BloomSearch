@@ -1,3 +1,4 @@
+import json
 import math
 from pathlib import Path
 
@@ -59,3 +60,21 @@ def test_automatic_intent_comparison_uses_same_guard_for_both_conditions(
     assert result["always_rewrite"]["harmful_rewrite_rate"] == 0.5
     assert result["selective_rewrite"]["harmful_rewrite_rate"] == 1.0
     assert result["selective_minus_always_rate"] == 0.5
+
+
+def test_final_scifact_result_uses_one_matching_held_out_protocol():
+    result_path = (
+        Path(__file__).resolve().parents[1]
+        / "research"
+        / "results"
+        / "final_research_questions.json"
+    )
+    result = json.loads(result_path.read_text(encoding="utf-8"))
+    held_out = result["rq2_retrieval_effectiveness"]["scifact_layer_two"][
+        "held_out_ndcg_at_10"
+    ]
+
+    assert held_out["bm25_only"] == 0.6660
+    assert held_out["rerank_all"] == 0.7048
+    assert held_out["selective_reranking"] == 0.7023
+    assert held_out["selective_call_reduction_vs_always"] == 0.57

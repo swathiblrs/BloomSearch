@@ -327,15 +327,29 @@
       "average_hosted_latency_across_all_queries_seconds": 1.144133333333334,
       "average_latency_per_selected_call_seconds": 2.640307692307694
     },
-    "standard_ndcg_context_from_published_analysis": {
+    "all_300_standard_ndcg_at_10": {
       "bm25_only": 0.663454305453947,
       "rerank_all": 0.7015109698689124,
+      "selective_smallest_margin_40_percent": 0.7042466957087911,
+      "selective_call_rate": 0.4,
+      "selective_call_reduction_vs_always": 0.6,
       "rerank_all_gain_ci95": [
         0.014238120220439769,
         0.06189715771192958
-      ],
-      "held_out_selective_margin_rule": 0.7023,
-      "held_out_selective_call_rate": 0.43
+      ]
+    },
+    "held_out_ndcg_at_10": {
+      "protocol": "200 repeated random 70/30 train/test splits; the margin threshold is selected on each training split and evaluated on its test split.",
+      "bm25_only": 0.666,
+      "rerank_all": 0.7048,
+      "selective_margin_rule": 0.7023,
+      "selective_call_rate": 0.43,
+      "selective_call_reduction_vs_always": 0.57,
+      "selective_minus_rerank_all": -0.0025,
+      "middle_95_percent_range": [
+        -0.04,
+        0.017
+      ]
     },
     "rerank_benefit_feature_ablation": {
       "BM25 scores only": {

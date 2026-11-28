@@ -76,15 +76,18 @@ Compared with always rewriting, selective processing lost 0.1266 Recall@10
 
 ### Layer 2: SciFact
 
-| Method | Recall@10 | Standard NDCG@10 |
-|---|---:|---:|
-| BM25 only | 0.7805 | 0.6635 |
-| Rerank every query | 0.7805 | 0.7015 |
-| Selective reranking | 0.7805 | 0.7023 |
+| Method | Held-out NDCG@10 |
+|---|---:|
+| BM25 only | 0.6660 |
+| Rerank every query | 0.7048 |
+| Selective reranking | 0.7023 |
 
-Recall is identical because reranking changes only the order of the same top-10
-documents. The prior paired experiment found selective reranking statistically
-comparable to reranking every query.
+Across all 300 queries, Recall@10 is 0.7805 for every method because reranking
+changes only the order of the same top-10 documents. The prior paired experiment
+found selective reranking statistically comparable to reranking every query. It
+preserved about 94% of the reranking gain while making 57% fewer hosted reranker
+calls. All three NDCG values above come from the same repeated 70/30 held-out
+protocol.
 
 **Answer:** Selective NLP substantially improves over BM25. At Layer 1 it
 trades some always-rewrite quality for fewer calls; at Layer 2 it preserves
